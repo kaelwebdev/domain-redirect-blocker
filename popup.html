@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Importar una fuente Cyberpunk-ish (Opcional, puedes quitarla si prefieres una fuente local) */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        body {
+            width: 280px; /* Un poco más ancho para mejor estética */
+            margin: 0;
+            padding: 20px;
+            font-family: 'Orbitron', sans-serif; /* Fuente principal para títulos */
+            background: #1E1E1E; /* Fondo oscuro Cyberpunk */
+            color: #E0E0E0; /* Texto claro general */
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); /* Sombra de neón suave */
+            border-radius: 8px; /* Bordes ligeramente redondeados */
+        }
+
+        h1 {
+            font-family: 'Share Tech Mono', monospace; /* Fuente monoespaciada para el título */
+            font-size: 24px; /* Título más grande */
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #00FFFF; /* Color cian neón para el título */
+            text-shadow: 0 0 8px #00FFFF, 0 0 15px #00FFFF; /* Efecto neón */
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1); /* Separador sutil */
+        }
+
+        .row span {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: #DA0081; /* Texto de la opción en color principal */
+            text-shadow: 0 0 5px rgba(218, 0, 129, 0.5);
+        }
+
+        /* SWITCH (Toggle) */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 55px; /* Más ancho */
+            height: 30px; /* Más alto */
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #333; /* Fondo apagado del switch */
+            transition: .4s;
+            border-radius: 30px; /* Redondo completo */
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5); /* Sombra interna para profundidad */
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px; /* Tamaño del círculo */
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: #E0E0E0; /* Color del círculo apagado */
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3); /* Sombra del círculo */
+        }
+
+        input:checked + .slider {
+            background-color: #DA0081; /* Color de fondo encendido */
+            box-shadow: inset 0 0 8px rgba(218, 0, 129, 0.6), 0 0 10px rgba(218, 0, 129, 0.4); /* Efecto neón encendido */
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(25px); /* Desplazamiento del círculo */
+            background-color: #00FFFF; /* Color del círculo encendido */
+            box-shadow: 0 0 10px #00FFFF; /* Brillo neón del círculo */
+        }
+
+        /* INPUTS Y SELECT */
+        .inputBox {
+            margin-bottom: 20px;
+        }
+
+        .inputBox label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00FFFF; /* Color cian neón para las etiquetas */
+            font-family: 'Share Tech Mono', monospace;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: #2A2A2A; /* Fondo oscuro para inputs */
+            border: 1px solid #DA0081; /* Borde rosa neón */
+            color: #E0E0E0;
+            font-family: 'Share Tech Mono', monospace;
+            border-radius: 4px;
+            box-shadow: inset 0 0 5px rgba(218, 0, 129, 0.3);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: #00FFFF; /* Borde cian al enfocar */
+            box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.5), 0 0 10px rgba(0, 255, 255, 0.3); /* Brillo neón al enfocar */
+            outline: none;
+        }
+
+        /* Botón de Guardar */
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #DA0081; /* Color principal de botones */
+            border: none;
+            color: #1E1E1E; /* Texto oscuro para contraste */
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(218, 0, 129, 0.6); /* Sombra neón */
+            transition: background 0.3s, box-shadow 0.3s, transform 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #FF00A6; /* Un poco más claro al pasar el ratón */
+            box-shadow: 0 0 20px rgba(255, 0, 166, 0.8), 0 0 30px rgba(255, 0, 166, 0.5); /* Más brillo neón */
+            transform: translateY(-2px); /* Pequeño efecto de levantamiento */
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 0 10px rgba(218, 0, 129, 0.4);
+        }
+
+        #status {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+            color: #00FFFF; /* Cian neón para el estado */
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+            font-family: 'Share Tech Mono', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Domain Guard // Rev. 2.0</h1>
+
+    <div class="row">
+        <span>Activado</span>
+        <label class="switch">
+            <input type="checkbox" id="enabledSwitch">
+            <span class="slider round"></span>
+        </label>
+    </div>
+
+    <div class="inputBox">
+        <label for="domainInput">Dominio permitido:</label>
+        <input type="text" id="domainInput" placeholder="ej: www3.animeflv.net">
+    </div>
+
+    <div class="inputBox">
+        <label for="modeSelect">Modo de bloqueo:</label>
+        <select id="modeSelect">
+            <option value="click">Normal (solo navegación)</option>
+            <option value="strict">Estricto (todo el contenido)</option>
+        </select>
+    </div>
+
+    <button id="saveBtn">Guardar cambios</button>
+
+    <p id="status"></p>
+
+    <script src="popup.js"></script>
+</body>
+</html>

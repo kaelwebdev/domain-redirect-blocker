@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Domain Redirect Blocker",
+  "version": "1.0",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Domain Redirect Blocker"
+  },
+  "icons": {
+      "128": "icon128.png"
+  }
+}
